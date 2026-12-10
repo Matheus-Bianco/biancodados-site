@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração | Atendente de WhatsApp para clínica | Bianco Dados</title>
+<meta name="description" content="Teste como paciente o atendente de WhatsApp que agenda, confirma e organiza o atendimento de uma clínica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f6f5f1;--tinta:#122a24;--tinta-2:#0f231d;--verde:#178a5a;--verde-escuro:#0f6b45;
+    --ambar:#c8842b;--wa-bg:#e7e3db;--in:#ffffff;--muted:#6b7a74;--linha:#d4d8cf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--tinta);
+    color:var(--tinta);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  a{color:inherit}
+  .demobar{width:100%;background:var(--tinta-2);color:var(--papel);font-size:.84rem;display:flex;justify-content:center}
+  .demobar .inner{width:100%;max-width:460px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .demobar .lg{display:flex;align-items:center;gap:8px;font-family:"Fraunces",serif;font-size:1rem}
+  .demobar .lg span{color:#8fa39b}
+  .demobar a{color:#aebcb4;text-decoration:none}
+  .demobar a:hover{color:var(--papel)}
+  .app{width:100%;max-width:460px;flex:1;display:flex;flex-direction:column;background:var(--wa-bg);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .top{background:var(--tinta);color:var(--papel);padding:12px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0}
+  .top .av{width:40px;height:40px;border-radius:50%;background:var(--verde);display:grid;place-items:center;color:#fff;font-weight:600}
+  .top b{font-size:.98rem;display:block;line-height:1.2}
+  .top small{font-size:.74rem;opacity:.8}
+  .chat{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:8px;min-height:60vh}
+  .row{display:flex}.row.out{justify-content:flex-end}
+  .bub{max-width:80%;padding:9px 12px;border-radius:12px;font-size:.92rem;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap}
+  .bub.in{background:var(--in);border-top-left-radius:3px}
+  .bub.out{background:var(--verde);color:#fff;border-top-right-radius:3px}
+  .time{font-size:.66rem;color:var(--muted);margin-top:3px;text-align:right}
+  .bub.out .time{color:#cde9dd}
+  .typing{display:inline-flex;gap:4px;padding:11px 14px}
+  .typing span{width:7px;height:7px;border-radius:50%;background:#9aa8a1;animation:b 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 14px 12px}
+  .opt{background:#fff;border:1px solid var(--tinta);color:var(--tinta);border-radius:18px;padding:8px 14px;font-size:.88rem;font-weight:500;cursor:pointer;transition:.12s;font-family:inherit}
+  .opt:hover{background:var(--verde);border-color:var(--verde);color:#fff}
+  .opt:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+  .composer{display:flex;gap:8px;padding:10px 12px;background:#efece6;border-top:1px solid var(--linha)}
+  .composer input{flex:1;border:1px solid var(--linha);border-radius:20px;padding:10px 14px;font-size:.92rem;outline:none;font-family:inherit}
+  .composer input:focus{border-color:var(--verde)}
+  .composer button{background:var(--verde);border:0;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+  .composer button svg{width:20px;height:20px;fill:#fff}
+  .cta{width:100%;max-width:460px;padding:14px 16px;background:var(--tinta);display:flex;gap:10px;justify-content:center}
+  .cta a{flex:1;text-align:center;border-radius:8px;padding:11px;font-weight:500;font-size:.9rem;text-decoration:none}
+  .cta .wa{background:var(--verde);color:#fff}
+  .cta .wa:hover{background:var(--verde-escuro)}
+  .cta .site{background:transparent;border:1px solid #4a5f58;color:var(--papel)}
+  .cta .site:hover{background:var(--papel);color:var(--tinta)}
+</style>
+</head>
+<body>
+
+<div class="demobar">
+  <div class="inner">
+    <span class="lg">
+      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14l-6 5v-5H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#f6f5f1"/><circle cx="16" cy="13.5" r="3.4" fill="#c8842b"/></svg>
+      bianco <span>dados</span>
+    </span>
+    <a href="../../">Voltar ao site</a>
+  </div>
+</div>
+
+<div class="app">
+  <div class="top">
+    <div class="av">CE</div>
+    <div><b>Clínica Exemplo</b><small id="status">online agora</small></div>
+  </div>
+  <div class="chat" id="chat"></div>
+  <div class="opts" id="opts"></div>
+  <form class="composer" id="form" autocomplete="off">
+    <input id="input" placeholder="Escreva uma mensagem" aria-label="Mensagem">
+    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+  </form>
+</div>
+
+<div class="cta">
+  <a class="wa" href="https://wa.me/5516997918156" target="_blank" rel="noopener">Quero isso no meu negócio</a>
+  <a class="site" href="../../">Conhecer a Bianco Dados</a>
+</div>
+
+<script>
+(function(){
+  var chat=document.getElementById('chat'),opts=document.getElementById('opts'),
+      form=document.getElementById('form'),input=document.getElementById('input'),
+      status=document.getElementById('status');
+  function now(){var d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
+  function scroll(){chat.scrollTop=chat.scrollHeight;}
+  function escape(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function userMsg(t){var row=document.createElement('div');row.className='row out';
+    row.innerHTML='<div class="bub out">'+escape(t)+'<div class="time">'+now()+'</div></div>';chat.appendChild(row);scroll();}
+  function botMsgs(list,after){
+    opts.innerHTML='';var i=0;
+    function next(){
+      if(i>=list.length){if(after)after();return;}
+      status.textContent='digitando...';
+      var typing=document.createElement('div');typing.className='row';
+      typing.innerHTML='<div class="bub in typing"><span></span><span></span><span></span></div>';
+      chat.appendChild(typing);scroll();
+      var delay=Math.min(1100,350+list[i].length*22);
+      setTimeout(function(){
+        chat.removeChild(typing);
+        var row=document.createElement('div');row.className='row';
+        row.innerHTML='<div class="bub in">'+list[i].replace(/\n/g,'<br>')+'<div class="time">'+now()+'</div></div>';
+        chat.appendChild(row);scroll();status.textContent='online agora';i++;next();
+      },delay);
+    }
+    next();
+  }
+  function showOptions(list){
+    opts.innerHTML='';
+    list.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o.label;
+      b.onclick=function(){userMsg(o.label);opts.innerHTML='';go(o.next);};opts.appendChild(b);});
+  }
+  var nodes={
+    menu:{msgs:['Como posso ajudar hoje?'],options:[
+      {label:'Agendar consulta',next:'especialidade'},{label:'Ver horários',next:'horarios'},
+      {label:'Convênios',next:'convenios'},{label:'Falar com a recepção',next:'recepcao'}]},
+    especialidade:{msgs:['Claro. Para qual especialidade?'],options:[
+      {label:'Clínico geral',next:'horas'},{label:'Cardiologia',next:'horas'},{label:'Dermatologia',next:'horas'}]},
+    horas:{msgs:['Temos estes horários nos próximos dias:'],options:[
+      {label:'Quinta, 14h',next:'confirma'},{label:'Sexta, 9h30',next:'confirma'},{label:'Segunda, 16h',next:'confirma'}]},
+    confirma:{msgs:['Perfeito, deixei reservado para você. Pode me passar o seu nome completo?'],options:[{label:'Maria Souza',next:'fechou'}]},
+    fechou:{msgs:['Prontinho, Maria. Consulta agendada.\nVou te enviar uma confirmação um dia antes, e se precisar remarcar é só responder por aqui.','Posso ajudar em mais alguma coisa?'],
+      options:[{label:'Só isso, obrigada',next:'fim'},{label:'Ver convênios',next:'convenios'}]},
+    horarios:{msgs:['Atendemos de segunda a sexta, das 8h às 19h, e aos sábados das 8h às 12h.','Quer que eu já veja um horário para marcar?'],
+      options:[{label:'Quero marcar',next:'especialidade'},{label:'Voltar ao menu',next:'menu'}]},
+    convenios:{msgs:['Atendemos Unimed, Bradesco Saúde, SulAmérica e também particular.','Quer marcar uma consulta?'],
+      options:[{label:'Quero marcar',next:'especialidade'},{label:'Voltar ao menu',next:'menu'}]},
+    recepcao:{msgs:['Sem problema. Vou chamar uma pessoa da recepção para continuar com você.','Enquanto isso, se quiser já adianto o agendamento por aqui.'],
+      options:[{label:'Pode agendar',next:'especialidade'},{label:'Prefiro esperar',next:'fim'}]},
+    fim:{msgs:['Combinado. Qualquer coisa, é só chamar aqui no WhatsApp. Tenha um ótimo dia!'],options:[{label:'Recomeçar',next:'menu'}]}
+  };
+  function go(id){var n=nodes[id];botMsgs(n.msgs,function(){if(n.options)showOptions(n.options);});}
+  form.onsubmit=function(e){
+    e.preventDefault();var t=input.value.trim();if(!t)return;input.value='';userMsg(t);opts.innerHTML='';
+    var l=t.toLowerCase();
+    if(/agend|marc|consult/.test(l))return go('especialidade');
+    if(/hor[aá]|aberto|funciona/.test(l))return go('horarios');
+    if(/conv[eê]nio|unimed|plano/.test(l))return go('convenios');
+    if(/recep|humano|pessoa|atendente/.test(l))return go('recepcao');
+    botMsgs(['Entendi. Nesta demonstração eu sigo por botões, mas no assistente real eu interpreto a mensagem livremente.'],function(){go('menu');});
+  };
+  botMsgs(['Olá! Aqui é o atendimento da Clínica Exemplo, pelo WhatsApp.'],function(){go('menu');});
+})();
+</script>
+</body>
+</html>

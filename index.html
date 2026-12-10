@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bianco Dados & Sistemas | Atendimento automático, site e dados para o seu negócio em BH</title>
+<meta name="description" content="Atendente automático no WhatsApp, site e painéis de dados para clínicas, escritórios e comércio em Belo Horizonte. Mensalidade única, sem fidelidade.">
+<!--
+  TROCAR ANTES DE PUBLICAR:
+  - Telefone/WhatsApp: 5516997918156 (links wa.me) e (16) 99791-8156 (texto)
+  - E-mail de contato: contato@biancodados.com.br (ou o gmail novo, enquanto o mailbox do domínio não existir)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f6f5f1; --papel-2:#efeee7; --tinta:#122a24; --tinta-70:#3a4f48;
+    --tinta-45:#6b7a74; --verde:#178a5a; --verde-escuro:#0f6b45; --ambar:#c8842b;
+    --linha:#d4d8cf; --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--papel);color:var(--tinta);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  header.top{position:sticky;top:0;z-index:40;background:rgba(246,245,241,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo svg{width:32px;height:32px;display:block}
+  .logo .wm{font-family:"Fraunces",serif;font-weight:500;font-size:1.3rem;letter-spacing:-.02em}
+  .logo .wm span{color:var(--tinta-45);font-weight:400}
+  nav.links{display:flex;gap:28px}
+  nav.links a{font-size:.95rem;color:var(--tinta-70)}
+  nav.links a:hover{color:var(--tinta)}
+  .btn{font-family:inherit;font-size:1rem;font-weight:500;border-radius:7px;padding:12px 20px;
+    cursor:pointer;border:1px solid transparent;transition:.15s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  .btn-main{background:var(--verde);color:#fff}
+  .btn-main:hover{background:var(--verde-escuro)}
+  .btn-line{background:transparent;border-color:var(--tinta);color:var(--tinta)}
+  .btn-line:hover{background:var(--tinta);color:var(--papel)}
+  .btn:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+
+  .hero{padding:84px 0 92px;border-bottom:1px solid var(--linha)}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .kicker{font-size:.92rem;color:var(--verde-escuro);font-weight:500;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:500}
+  .hero h1 .soft{color:var(--tinta-45);font-style:italic;font-weight:400}
+  .hero .lead{font-size:1.18rem;color:var(--tinta-70);max-width:46ch;margin:26px 0 0}
+  .actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;align-items:center}
+
+  .proof{border:1px solid var(--linha);border-radius:12px;background:#fff;padding:22px;
+    box-shadow:0 14px 40px -24px rgba(18,42,36,.5)}
+  .proof .head{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--papel-2)}
+  .proof .pdot{width:9px;height:9px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(23,138,90,.14)}
+  .proof .head b{font-size:.95rem}
+  .proof .head small{color:var(--tinta-45);font-size:.8rem;margin-left:auto}
+  .msg{margin-top:16px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+  .msg.show{opacity:1;transform:none}
+  .msg .b{display:inline-block;padding:10px 13px;border-radius:12px;font-size:.95rem;max-width:90%}
+  .msg.cli .b{background:var(--papel-2);border-top-left-radius:3px}
+  .msg.bot{text-align:right}
+  .msg.bot .b{background:var(--verde);color:#fff;border-top-right-radius:3px}
+  .msg .t{display:block;font-size:.7rem;color:var(--tinta-45);margin-top:5px}
+  .msg.bot .t{color:#cde9dd}
+  .proof .foot{margin-top:18px;font-size:.84rem;color:var(--tinta-45)}
+  .proof .foot .mono{color:var(--ambar);font-weight:500}
+
+  section{padding:78px 0;border-bottom:1px solid var(--linha)}
+  .shead{max-width:40ch;margin-bottom:40px}
+  .shead h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:10px}
+  .shead p{color:var(--tinta-70)}
+
+  .rows{border-top:1px solid var(--linha)}
+  .r{display:grid;grid-template-columns:.9fr 1.35fr .75fr;gap:30px;padding:26px 0;
+    border-bottom:1px solid var(--linha);align-items:baseline}
+  .r h3{font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:1.12rem}
+  .r p{color:var(--tinta-70);font-size:.98rem}
+  .r .meta{font-size:.95rem;color:var(--tinta-45);text-align:right}
+  .r .meta .mono{color:var(--tinta);font-weight:500}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;counter-reset:s}
+  .step{padding-top:16px;border-top:2px solid var(--tinta)}
+  .step .n{font-family:"IBM Plex Mono";counter-increment:s;color:var(--ambar);font-size:.9rem;font-weight:500}
+  .step .n::before{content:"0" counter(s)}
+  .step h3{font-family:"IBM Plex Sans";font-weight:600;font-size:1.1rem;margin:10px 0 6px}
+  .step p{color:var(--tinta-70);font-size:.96rem}
+
+  .demos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .demo{border:1px solid var(--linha);border-radius:12px;background:#fff;padding:28px;display:flex;flex-direction:column;gap:12px}
+  .demo .lab{font-size:.85rem;color:var(--verde-escuro);font-weight:500}
+  .demo h3{font-size:1.3rem}
+  .demo p{color:var(--tinta-70);font-size:.96rem;flex:1}
+  .demo .btn{align-self:flex-start}
+
+  .band{background:var(--tinta);color:var(--papel);border-radius:16px;padding:48px;
+    display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .band h2{color:var(--papel);font-size:clamp(1.6rem,3vw,2.2rem);max-width:20ch}
+  .band p{color:#aebcb4;margin-top:10px}
+  .band .btn-line{border-color:#4a5f58;color:var(--papel)}
+  .band .btn-line:hover{background:var(--papel);color:var(--tinta)}
+
+  footer{padding:46px 0 64px;border-bottom:0}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:.9rem;color:var(--tinta-45)}
+  footer .wrap b{color:var(--tinta)}
+  footer a:hover{color:var(--tinta)}
+
+  @media(max-width:860px){
+    nav.links{display:none}
+    .hero .wrap{grid-template-columns:1fr;gap:42px}
+    .r{grid-template-columns:1fr;gap:6px}
+    .r .meta{text-align:left}
+    .steps{grid-template-columns:1fr}
+    .demos{grid-template-columns:1fr}
+    .band{padding:32px}
+  }
+  @media(prefers-reduced-motion:reduce){.msg{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bianco Dados e Sistemas">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14l-6 5v-5H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#122a24"/><circle cx="16" cy="13.5" r="3.4" fill="#c8842b"/></svg>
+      <span class="wm">bianco <span>dados</span></span>
+    </a>
+    <nav class="links">
+      <a href="#servicos">Serviços</a>
+      <a href="#como">Como funciona</a>
+      <a href="#demos">Demonstrações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-main" href="https://wa.me/5516997918156" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Automação e dados para negócios de Belo Horizonte</div>
+      <h1>O cliente manda a mensagem.<br>A resposta <span class="soft">já está lá.</span></h1>
+      <p class="lead">Coloco um atendente automático no WhatsApp do seu negócio, cuido do seu site e mostro os números que importam. Uma mensalidade, sem fidelidade.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://wa.me/5516997918156" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn btn-line" href="#demos">Ver uma demonstração</a>
+      </div>
+    </div>
+    <div class="proof" aria-label="Exemplo de atendimento">
+      <div class="head"><span class="pdot"></span><b>Clínica Exemplo</b><small>WhatsApp</small></div>
+      <div class="msg cli" id="m1"><span class="b">Oi, vocês atendem amanhã de manhã?<span class="t">21:47</span></span></div>
+      <div class="msg bot" id="m2"><span class="b">Atendemos sim. Tenho 9h30 ou 11h. Qual fica melhor?<span class="t">21:47</span></span></div>
+      <div class="foot">Respondido <span class="mono">em 1 segundo</span>, sem ninguém de plantão.</div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Quatro frentes, uma empresa só</h2>
+      <p>Você contrata o que precisa e paga uma mensalidade. Sem obra de software cara e sem amarração.</p>
+    </div>
+    <div class="rows">
+      <div class="r">
+        <h3>Atendimento no WhatsApp</h3>
+        <p>Um assistente que responde na hora, mostra horários, confirma e passa para uma pessoa quando precisa.</p>
+        <div class="meta">a partir de <span class="mono">R$ 350</span>/mês</div>
+      </div>
+      <div class="r">
+        <h3>Site e presença digital</h3>
+        <p>Site rápido, ficha no Google e sua empresa fácil de achar em quem busca por você na cidade.</p>
+        <div class="meta">a partir de <span class="mono">R$ 500</span>/mês</div>
+      </div>
+      <div class="r">
+        <h3>Painel de dados</h3>
+        <p>Os números do seu negócio em um lugar: atendimentos, faltas, vendas e o que mais importar.</p>
+        <div class="meta">a partir de <span class="mono">R$ 200</span>/mês</div>
+      </div>
+      <div class="r">
+        <h3>Sistemas sob medida</h3>
+        <p>CRM, integrações e automações feitos para o seu fluxo, quando a ferramenta de prateleira não resolve.</p>
+        <div class="meta">proposta à parte</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Do primeiro contato ao no ar em poucos dias</h2>
+      <p>Sem projeto longo e sem jargão. A gente conversa, monta, testa e acompanha.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n"></div><h3>Conversa de 20 minutos</h3><p>Entendo a rotina do seu negócio e onde o atendimento trava hoje.</p></div>
+      <div class="step"><div class="n"></div><h3>Montagem e teste</h3><p>Preparo o assistente, o site ou o painel e você testa com casos reais antes de ir ao ar.</p></div>
+      <div class="step"><div class="n"></div><h3>No ar, com acompanhamento</h3><p>Entra em operação e eu acompanho os números, ajustando pelo caminho.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demos">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Teste como se fosse cliente</h2>
+      <p>Duas demonstrações do atendente no WhatsApp. Abra e converse.</p>
+    </div>
+    <div class="demos">
+      <div class="demo">
+        <span class="lab">Clínica e consultório</span>
+        <h3>Agende com a Clínica Exemplo</h3>
+        <p>Veja o assistente marcar horário, confirmar e passar para a recepção, como um paciente faria.</p>
+        <a class="btn btn-main" href="demo/clinica/">Abrir demonstração</a>
+      </div>
+      <div class="demo">
+        <span class="lab">Escritório de advocacia</span>
+        <h3>Abra um caso no Escritório Exemplo</h3>
+        <p>Veja a triagem do primeiro contato, o registro do caso e o encaminhamento para o advogado.</p>
+        <a class="btn btn-main" href="demo/advocacia/">Abrir demonstração</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="border-bottom:0">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Vamos conversar sobre o seu atendimento?</h2>
+        <p>Uma conversa de 20 minutos, sem compromisso, para ver o que faz sentido para o seu negócio.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-main" href="https://wa.me/5516997918156" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn btn-line" href="mailto:contato@biancodados.com.br">Enviar e-mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Bianco Dados &amp; Sistemas</b><br>Automação, atendimento e dados para negócios locais. Belo Horizonte, MG.</div>
+    <div>WhatsApp (16) 99791-8156<br>contato@biancodados.com.br</div>
+    <div><a href="#servicos">Serviços</a>  <a href="#demos">Demonstrações</a><br><span>&copy; 2026 Bianco Dados</span></div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var m1=document.getElementById('m1'),m2=document.getElementById('m2');
+    if(reduce){m1.classList.add('show');m2.classList.add('show');return;}
+    setTimeout(function(){m1.classList.add('show');},500);
+    setTimeout(function(){m2.classList.add('show');},1300);
+  })();
+</script>
+</body>
+</html>

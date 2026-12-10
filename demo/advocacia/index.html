@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração | Atendente de WhatsApp para advocacia | Bianco Dados</title>
+<meta name="description" content="Teste como cliente a triagem de WhatsApp que registra o caso e organiza o atendimento de um escritório de advocacia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f6f5f1;--tinta:#122a24;--tinta-2:#0f231d;--verde:#178a5a;--verde-escuro:#0f6b45;
+    --ambar:#c8842b;--wa-bg:#e7e3db;--in:#ffffff;--muted:#6b7a74;--linha:#d4d8cf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--tinta);color:var(--tinta);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  a{color:inherit}
+  .demobar{width:100%;background:var(--tinta-2);color:var(--papel);font-size:.84rem;display:flex;justify-content:center}
+  .demobar .inner{width:100%;max-width:460px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .demobar .lg{display:flex;align-items:center;gap:8px;font-family:"Fraunces",serif;font-size:1rem}
+  .demobar .lg span{color:#8fa39b}
+  .demobar a{color:#aebcb4;text-decoration:none}.demobar a:hover{color:var(--papel)}
+  .app{width:100%;max-width:460px;flex:1;display:flex;flex-direction:column;background:var(--wa-bg);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .top{background:var(--tinta);color:var(--papel);padding:12px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0}
+  .top .av{width:40px;height:40px;border-radius:50%;background:var(--verde);display:grid;place-items:center;color:#fff;font-weight:600}
+  .top b{font-size:.98rem;display:block;line-height:1.2}
+  .top small{font-size:.74rem;opacity:.8}
+  .chat{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:8px;min-height:60vh}
+  .row{display:flex}.row.out{justify-content:flex-end}
+  .bub{max-width:80%;padding:9px 12px;border-radius:12px;font-size:.92rem;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap}
+  .bub.in{background:var(--in);border-top-left-radius:3px}
+  .bub.out{background:var(--verde);color:#fff;border-top-right-radius:3px}
+  .time{font-size:.66rem;color:var(--muted);margin-top:3px;text-align:right}.bub.out .time{color:#cde9dd}
+  .typing{display:inline-flex;gap:4px;padding:11px 14px}
+  .typing span{width:7px;height:7px;border-radius:50%;background:#9aa8a1;animation:b 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 14px 12px}
+  .opt{background:#fff;border:1px solid var(--tinta);color:var(--tinta);border-radius:18px;padding:8px 14px;font-size:.88rem;font-weight:500;cursor:pointer;transition:.12s;font-family:inherit}
+  .opt:hover{background:var(--verde);border-color:var(--verde);color:#fff}
+  .opt:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+  .composer{display:flex;gap:8px;padding:10px 12px;background:#efece6;border-top:1px solid var(--linha)}
+  .composer input{flex:1;border:1px solid var(--linha);border-radius:20px;padding:10px 14px;font-size:.92rem;outline:none;font-family:inherit}
+  .composer input:focus{border-color:var(--verde)}
+  .composer button{background:var(--verde);border:0;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+  .composer button svg{width:20px;height:20px;fill:#fff}
+  .cta{width:100%;max-width:460px;padding:14px 16px;background:var(--tinta);display:flex;gap:10px;justify-content:center}
+  .cta a{flex:1;text-align:center;border-radius:8px;padding:11px;font-weight:500;font-size:.9rem;text-decoration:none}
+  .cta .wa{background:var(--verde);color:#fff}.cta .wa:hover{background:var(--verde-escuro)}
+  .cta .site{background:transparent;border:1px solid #4a5f58;color:var(--papel)}.cta .site:hover{background:var(--papel);color:var(--tinta)}
+</style>
+</head>
+<body>
+
+<div class="demobar">
+  <div class="inner">
+    <span class="lg">
+      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14l-6 5v-5H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#f6f5f1"/><circle cx="16" cy="13.5" r="3.4" fill="#c8842b"/></svg>
+      bianco <span>dados</span>
+    </span>
+    <a href="../../">Voltar ao site</a>
+  </div>
+</div>
+
+<div class="app">
+  <div class="top">
+    <div class="av">EE</div>
+    <div><b>Escritório Exemplo</b><small id="status">online agora</small></div>
+  </div>
+  <div class="chat" id="chat"></div>
+  <div class="opts" id="opts"></div>
+  <form class="composer" id="form" autocomplete="off">
+    <input id="input" placeholder="Escreva uma mensagem" aria-label="Mensagem">
+    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+  </form>
+</div>
+
+<div class="cta">
+  <a class="wa" href="https://wa.me/5516997918156" target="_blank" rel="noopener">Quero isso no meu escritório</a>
+  <a class="site" href="../../">Conhecer a Bianco Dados</a>
+</div>
+
+<script>
+(function(){
+  var chat=document.getElementById('chat'),opts=document.getElementById('opts'),
+      form=document.getElementById('form'),input=document.getElementById('input'),status=document.getElementById('status');
+  function now(){var d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
+  function scroll(){chat.scrollTop=chat.scrollHeight;}
+  function escape(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function userMsg(t){var row=document.createElement('div');row.className='row out';
+    row.innerHTML='<div class="bub out">'+escape(t)+'<div class="time">'+now()+'</div></div>';chat.appendChild(row);scroll();}
+  function botMsgs(list,after){
+    opts.innerHTML='';var i=0;
+    function next(){
+      if(i>=list.length){if(after)after();return;}
+      status.textContent='digitando...';
+      var typing=document.createElement('div');typing.className='row';
+      typing.innerHTML='<div class="bub in typing"><span></span><span></span><span></span></div>';
+      chat.appendChild(typing);scroll();
+      var delay=Math.min(1200,350+list[i].length*20);
+      setTimeout(function(){
+        chat.removeChild(typing);
+        var row=document.createElement('div');row.className='row';
+        row.innerHTML='<div class="bub in">'+list[i].replace(/\n/g,'<br>')+'<div class="time">'+now()+'</div></div>';
+        chat.appendChild(row);scroll();status.textContent='online agora';i++;next();
+      },delay);
+    }
+    next();
+  }
+  function showOptions(list){
+    opts.innerHTML='';
+    list.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o.label;
+      b.onclick=function(){userMsg(o.label);opts.innerHTML='';go(o.next);};opts.appendChild(b);});
+  }
+  var protocolo='AC-'+(1000+Math.floor(Math.random()*9000));
+  var nodes={
+    menu:{msgs:['Como posso ajudar? Faço a triagem inicial e registro tudo para o advogado responsável.'],options:[
+      {label:'Abrir um caso',next:'area'},{label:'Áreas de atuação',next:'areas'},{label:'Falar com um advogado',next:'advogado'}]},
+    area:{msgs:['Certo. Qual é a área do seu caso?'],options:[
+      {label:'Trabalhista',next:'descreve'},{label:'Cível',next:'descreve'},{label:'Família',next:'descreve'},{label:'Consumidor',next:'descreve'}]},
+    descreve:{msgs:['Pode me contar em poucas palavras o que aconteceu? O que você escrever já fica registrado para o advogado.'],options:[{label:'Fui demitido sem receber as verbas',next:'registra'}]},
+    registra:{msgs:['Obrigado. Registrei o seu caso com o protocolo '+protocolo+'.\nSeus dados e o relato já estão organizados para o advogado responsável.','Quer agendar uma primeira conversa, sem compromisso?'],
+      options:[{label:'Quero agendar',next:'horas'},{label:'Agora não',next:'semcompromisso'}]},
+    horas:{msgs:['Tenho estes horários para uma conversa de 30 minutos:'],options:[
+      {label:'Amanhã, 10h',next:'confirma'},{label:'Amanhã, 17h',next:'confirma'},{label:'Quinta, 11h',next:'confirma'}]},
+    confirma:{msgs:['Agendado. O advogado responsável vai te atender neste horário, com o seu caso '+protocolo+' já em mãos.','Vou te lembrar um dia antes por aqui. Posso ajudar em mais alguma coisa?'],
+      options:[{label:'Só isso, obrigado',next:'fim'},{label:'Ver áreas de atuação',next:'areas'}]},
+    semcompromisso:{msgs:['Sem problema. Seu caso fica registrado com o protocolo '+protocolo+', e quando quiser é só retomar por aqui que não se perde nada.'],
+      options:[{label:'Agendar depois',next:'horas'},{label:'Encerrar',next:'fim'}]},
+    areas:{msgs:['Atuamos em Trabalhista, Cível, Direito de Família e Direito do Consumidor.','Quer abrir um caso em alguma dessas áreas?'],
+      options:[{label:'Abrir um caso',next:'area'},{label:'Voltar ao menu',next:'menu'}]},
+    advogado:{msgs:['Claro. Vou encaminhar você para um advogado do escritório.','Para adiantar, já registro o motivo do contato. Quer abrir o caso agora?'],
+      options:[{label:'Pode abrir',next:'area'},{label:'Prefiro esperar',next:'fim'}]},
+    fim:{msgs:['Combinado. Qualquer coisa é só chamar aqui no WhatsApp. Tenha um bom dia!'],options:[{label:'Recomeçar',next:'menu'}]}
+  };
+  function go(id){var n=nodes[id];botMsgs(n.msgs,function(){if(n.options)showOptions(n.options);});}
+  form.onsubmit=function(e){
+    e.preventDefault();var t=input.value.trim();if(!t)return;input.value='';userMsg(t);opts.innerHTML='';
+    var l=t.toLowerCase();
+    if(/caso|processo|abrir|problema/.test(l))return go('area');
+    if(/[aá]rea|atua|trabalhista|c[ií]vel|fam[ií]lia|consumidor/.test(l))return go('areas');
+    if(/advogad|humano|pessoa|falar/.test(l))return go('advogado');
+    botMsgs(['Entendi. Nesta demonstração eu sigo por botões, mas no assistente real eu interpreto a mensagem livremente e já registro o relato.'],function(){go('menu');});
+  };
+  botMsgs(['Olá! Aqui é o atendimento do Escritório Exemplo, pelo WhatsApp.'],function(){go('menu');});
+})();
+</script>
+</body>
+</html>
